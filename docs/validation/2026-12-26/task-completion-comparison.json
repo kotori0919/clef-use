@@ -424,7 +424,8 @@
    }
   },
   "note": "prompt wording changes did not move replan probability below the 0.8 gate; edit reverted, no code change shipped",
-  "variants_note": "all four variants produced NEEDS_REPLAN at step 0 (replan >= 0.8); prompt edit reverted, no code change shipped"
+  "variants_note": "all four variants produced NEEDS_REPLAN at step 0 (replan >= 0.8); prompt edit reverted, no code change shipped",
+  "invalidated": "Probes started without waiting for the Tk window. A repeat without settling saw 1 object and replan 0.827; with 5 s settling 8 objects and replan 0.081. The wording variants therefore say nothing about H2O or the prompt. See task-completion-gpu.json."
  },
  "conclusion": [
   "CLEF-Flash CPU: 2/3 COMPLETED (t1 131.71 s, t2 144.92 s), t3 NEEDS_REPLAN (goal 0.844 < 0.9).",
@@ -432,5 +433,6 @@
   "The 63/63 field score in decision-endpoint-h2o.json covers choice/score fields only; the corpus has no noul (complete/replan) labels, which is where H2O failed here.",
   "No runtime contract change: the completion gate (goal and all conditions >= 0.9) and the NO_CHANGE -> NO_PROGRESS behaviour are covered by existing tests and unchanged.",
   "Default decision model remains Cloudflare/clef-flash; decision_endpoint is opt-in."
- ]
+ ],
+ "raw_data_note": "The scratch directory holding this run's fixture and raw rows was deleted; only the rows in this file remain. The recreated fixture is in task-completion-gpu.json raw_dir."
 }

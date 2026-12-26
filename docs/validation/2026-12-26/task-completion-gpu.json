@@ -1,0 +1,433 @@
+{
+ "date": "2026-12-26",
+ "source_commit": "cb028e2",
+ "scope": "both models on GPU, same three tasks, one run each, isolated Xvfb :99; not Skydive parity, not deployment",
+ "raw_dir": "/home/monad/develop/clef-use-reici-goal/reici-production/decision-backend-benchmark/replay-2026-12-26/tasks-gpu",
+ "fixture_sha256": "6648e70712a06d9b48dec524aa0a3adaeea7af69968a46764052ea99c68c12f9",
+ "runner_sha256": "89c52075a0248cd80a337082f40f2ea82c865a847df2eef8878d02a5c0e04dff",
+ "goal_state_on_final_screen": {
+  "method": "visual reading of the final screenshots",
+  "h2o": "3/3",
+  "clef": "3/3"
+ },
+ "runtime_status_completed": {
+  "h2o": "0/3",
+  "clef": "1/3"
+ },
+ "notes": [
+  "CLEF wall time includes a 22-25 s cold model load per run; the H2O server was already loaded.",
+  "settle0 run: 1 object / 1 candidate and replan 0.827, i.e. the window was not painted yet. settle5: 8 objects and replan 0.081."
+ ],
+ "runs": [
+  {
+   "tag": "clef-settle5-t1_beta",
+   "wall_seconds": 40.11,
+   "status": "NEEDS_REPLAN",
+   "reason": "proposed completion lacks required visible condition evidence",
+   "steps": 1,
+   "rows": [
+    {
+     "step": 1,
+     "object_count": 8,
+     "clef_candidate_count": 8,
+     "decision_mode": "ACT",
+     "mode_confidence": 0.7865,
+     "confidence": 0.9182,
+     "goal_probability": 0.1961,
+     "condition_probabilities": [
+      0.0208
+     ],
+     "replan_probability": 0.0401,
+     "action": {
+      "id": "a0",
+      "operation": "click",
+      "target": "obj_6a81d3268563"
+     },
+     "visual_wait_state": "STABLE",
+     "related_change": true,
+     "parser_ms": 10092.232001945376,
+     "decision_ms": 23673.105906927958,
+     "reason": null
+    },
+    {
+     "step": 1,
+     "object_count": 8,
+     "clef_candidate_count": 8,
+     "decision_mode": "COMPLETED",
+     "mode_confidence": 0.7638,
+     "confidence": 0.682,
+     "goal_probability": 0.8959,
+     "condition_probabilities": [
+      0.9605
+     ],
+     "replan_probability": 0.1457,
+     "action": null,
+     "visual_wait_state": null,
+     "related_change": null,
+     "parser_ms": 2973.4084489755332,
+     "decision_ms": 1134.7745819948614,
+     "reason": "proposed completion lacks required visible condition evidence"
+    }
+   ],
+   "final_screen_sha256": "5eb689572f2a8144e1ee4f27f03ebf40027f8b7cd3d043a2bf8d946a703c3002"
+  },
+  {
+   "tag": "clef-settle5-t2_enable",
+   "wall_seconds": 44.84,
+   "status": "COMPLETED",
+   "reason": "goal and conditions verified on two fresh observations",
+   "steps": 1,
+   "rows": [
+    {
+     "step": 1,
+     "object_count": 8,
+     "clef_candidate_count": 8,
+     "decision_mode": "ACT",
+     "mode_confidence": 0.7964,
+     "confidence": 0.9087,
+     "goal_probability": 0.0834,
+     "condition_probabilities": [
+      0.0161
+     ],
+     "replan_probability": 0.1603,
+     "action": {
+      "id": "a0",
+      "operation": "click",
+      "target": "obj_fc6d9d8c68c9"
+     },
+     "visual_wait_state": "STABLE",
+     "related_change": true,
+     "parser_ms": 12160.286145051941,
+     "decision_ms": 24581.02183486335,
+     "reason": null
+    },
+    {
+     "step": 1,
+     "object_count": 8,
+     "clef_candidate_count": 6,
+     "decision_mode": "COMPLETED",
+     "mode_confidence": 0.8302,
+     "confidence": 0.3818,
+     "goal_probability": 0.9237,
+     "condition_probabilities": [
+      0.9691
+     ],
+     "replan_probability": 0.1804,
+     "action": null,
+     "visual_wait_state": "STABLE",
+     "related_change": false,
+     "parser_ms": 3263.5677689686418,
+     "decision_ms": 1151.6937271226197,
+     "reason": null
+    },
+    {
+     "step": 1,
+     "object_count": 8,
+     "clef_candidate_count": 6,
+     "decision_mode": "COMPLETED",
+     "mode_confidence": 0.8548,
+     "confidence": 0.6249,
+     "goal_probability": 0.9054,
+     "condition_probabilities": [
+      0.9678
+     ],
+     "replan_probability": 0.2353,
+     "action": null,
+     "visual_wait_state": null,
+     "related_change": null,
+     "parser_ms": 2.293574158102274,
+     "decision_ms": 1048.0698361061513,
+     "reason": "goal and conditions verified on two fresh observations"
+    }
+   ],
+   "final_screen_sha256": "cb661b3f6b5f8a0f471470197cecc1f3049e481d7f29afbddb743a51fd476c40"
+  },
+  {
+   "tag": "clef-settle5-t3_steps",
+   "wall_seconds": 44.4,
+   "status": "LOW_CONFIDENCE",
+   "reason": "execution mode confidence below threshold",
+   "steps": 2,
+   "rows": [
+    {
+     "step": 1,
+     "object_count": 8,
+     "clef_candidate_count": 8,
+     "decision_mode": "ACT",
+     "mode_confidence": 0.7663,
+     "confidence": 0.8324,
+     "goal_probability": 0.0441,
+     "condition_probabilities": [
+      0.0114
+     ],
+     "replan_probability": 0.1777,
+     "action": {
+      "id": "a0",
+      "operation": "click",
+      "target": "obj_7f12cadfd28d"
+     },
+     "visual_wait_state": "STABLE",
+     "related_change": true,
+     "parser_ms": 10120.533610926941,
+     "decision_ms": 22314.48919302784,
+     "reason": null
+    },
+    {
+     "step": 2,
+     "object_count": 8,
+     "clef_candidate_count": 6,
+     "decision_mode": "ACT",
+     "mode_confidence": 0.8338,
+     "confidence": 0.8971,
+     "goal_probability": 0.0341,
+     "condition_probabilities": [
+      0.0118
+     ],
+     "replan_probability": 0.1913,
+     "action": {
+      "id": "a0",
+      "operation": "click",
+      "target": "obj_2c68a52302c1"
+     },
+     "visual_wait_state": "STABLE",
+     "related_change": false,
+     "parser_ms": 3458.292227005586,
+     "decision_ms": 1072.1611781045794,
+     "reason": null
+    },
+    {
+     "step": 2,
+     "object_count": 8,
+     "clef_candidate_count": 7,
+     "decision_mode": "COMPLETED",
+     "mode_confidence": 0.4185,
+     "confidence": 0.733,
+     "goal_probability": 0.781,
+     "condition_probabilities": [
+      0.9468
+     ],
+     "replan_probability": 0.3422,
+     "action": null,
+     "visual_wait_state": null,
+     "related_change": null,
+     "parser_ms": 3857.396502047777,
+     "decision_ms": 1054.1393528692424,
+     "reason": "execution mode confidence below threshold"
+    }
+   ],
+   "final_screen_sha256": "5eda690cc8e25598844999e664380c3d276822433c09cee24d926229f4ec2efe"
+  },
+  {
+   "tag": "h2o-settle0-t1_beta",
+   "wall_seconds": 17.29,
+   "status": "NEEDS_REPLAN",
+   "reason": "executor needs planner guidance",
+   "steps": 0,
+   "rows": [
+    {
+     "step": 0,
+     "object_count": 1,
+     "clef_candidate_count": 1,
+     "decision_mode": "ACT",
+     "mode_confidence": 0.5785806998126913,
+     "confidence": 1.0,
+     "goal_probability": 0.14086210183865897,
+     "condition_probabilities": [
+      0.12062388550712926
+     ],
+     "replan_probability": 0.8274639802476839,
+     "action": null,
+     "visual_wait_state": null,
+     "related_change": null,
+     "parser_ms": 12927.625942975283,
+     "decision_ms": 2927.566179074347,
+     "reason": "executor needs planner guidance"
+    }
+   ],
+   "final_screen_sha256": "acf3e5618618875ccb94e7f53e785533d240a1a5a27d328b8603b3cabaf8d50e"
+  },
+  {
+   "tag": "h2o-settle5-t1_beta",
+   "wall_seconds": 24.39,
+   "status": "NEEDS_REPLAN",
+   "reason": "proposed completion lacks required visible condition evidence",
+   "steps": 1,
+   "rows": [
+    {
+     "step": 1,
+     "object_count": 8,
+     "clef_candidate_count": 8,
+     "decision_mode": "ACT",
+     "mode_confidence": 0.9340872592465467,
+     "confidence": 0.920105797662904,
+     "goal_probability": 0.07284348337349206,
+     "condition_probabilities": [
+      0.09361121976835615
+     ],
+     "replan_probability": 0.08051840392442845,
+     "action": {
+      "id": "a0",
+      "operation": "click",
+      "target": "obj_6a81d3268563"
+     },
+     "visual_wait_state": "STABLE",
+     "related_change": true,
+     "parser_ms": 12431.922421092167,
+     "decision_ms": 3565.5358810909092,
+     "reason": null
+    },
+    {
+     "step": 1,
+     "object_count": 8,
+     "clef_candidate_count": 8,
+     "decision_mode": "COMPLETED",
+     "mode_confidence": 0.6083102253593261,
+     "confidence": 0.9053716241319313,
+     "goal_probability": 0.7361477933829079,
+     "condition_probabilities": [
+      0.9165085184112481
+     ],
+     "replan_probability": 0.23551610099164835,
+     "action": null,
+     "visual_wait_state": null,
+     "related_change": null,
+     "parser_ms": 2436.0375590622425,
+     "decision_ms": 3654.0728751569986,
+     "reason": "proposed completion lacks required visible condition evidence"
+    }
+   ],
+   "final_screen_sha256": "5eb689572f2a8144e1ee4f27f03ebf40027f8b7cd3d043a2bf8d946a703c3002"
+  },
+  {
+   "tag": "h2o-settle5-t2_enable",
+   "wall_seconds": 22.69,
+   "status": "NEEDS_REPLAN",
+   "reason": "proposed completion lacks required visible condition evidence",
+   "steps": 1,
+   "rows": [
+    {
+     "step": 1,
+     "object_count": 8,
+     "clef_candidate_count": 8,
+     "decision_mode": "ACT",
+     "mode_confidence": 0.9325762759011913,
+     "confidence": 0.9155832010341581,
+     "goal_probability": 0.07533386012998171,
+     "condition_probabilities": [
+      0.08553824724289236
+     ],
+     "replan_probability": 0.1611886406410052,
+     "action": {
+      "id": "a0",
+      "operation": "click",
+      "target": "obj_fc6d9d8c68c9"
+     },
+     "visual_wait_state": "STABLE",
+     "related_change": true,
+     "parser_ms": 10534.044102067128,
+     "decision_ms": 3488.054595887661,
+     "reason": null
+    },
+    {
+     "step": 1,
+     "object_count": 8,
+     "clef_candidate_count": 6,
+     "decision_mode": "COMPLETED",
+     "mode_confidence": 0.911096364163617,
+     "confidence": 0.6420337541024601,
+     "goal_probability": 0.8511260421626468,
+     "condition_probabilities": [
+      0.9065409333590692
+     ],
+     "replan_probability": 0.21377375532394022,
+     "action": null,
+     "visual_wait_state": null,
+     "related_change": null,
+     "parser_ms": 2496.9242280349135,
+     "decision_ms": 3943.266642978415,
+     "reason": "proposed completion lacks required visible condition evidence"
+    }
+   ],
+   "final_screen_sha256": "cb661b3f6b5f8a0f471470197cecc1f3049e481d7f29afbddb743a51fd476c40"
+  },
+  {
+   "tag": "h2o-settle5-t3_steps",
+   "wall_seconds": 31.65,
+   "status": "NO_PROGRESS",
+   "reason": "no related visible effect before screen deadline; input not repeated",
+   "steps": 3,
+   "rows": [
+    {
+     "step": 1,
+     "object_count": 8,
+     "clef_candidate_count": 8,
+     "decision_mode": "ACT",
+     "mode_confidence": 0.9307934746740256,
+     "confidence": 0.8813381409687059,
+     "goal_probability": 0.07066752986051657,
+     "condition_probabilities": [
+      0.07529758074231056
+     ],
+     "replan_probability": 0.1816298176375274,
+     "action": {
+      "id": "a0",
+      "operation": "click",
+      "target": "obj_7f12cadfd28d"
+     },
+     "visual_wait_state": "STABLE",
+     "related_change": true,
+     "parser_ms": 8962.39704103209,
+     "decision_ms": 3410.441786982119,
+     "reason": null
+    },
+    {
+     "step": 2,
+     "object_count": 8,
+     "clef_candidate_count": 6,
+     "decision_mode": "ACT",
+     "mode_confidence": 0.9121554067867452,
+     "confidence": 0.7872047094528494,
+     "goal_probability": 0.10380619311449485,
+     "condition_probabilities": [
+      0.07859256989488377
+     ],
+     "replan_probability": 0.5540456857734436,
+     "action": {
+      "id": "a0",
+      "operation": "click",
+      "target": "obj_2c68a52302c1"
+     },
+     "visual_wait_state": "STABLE",
+     "related_change": false,
+     "parser_ms": 2189.3643219955266,
+     "decision_ms": 3559.1998379677534,
+     "reason": null
+    },
+    {
+     "step": 3,
+     "object_count": 8,
+     "clef_candidate_count": 7,
+     "decision_mode": "ACT",
+     "mode_confidence": 0.6927983939127441,
+     "confidence": 0.6945557803207748,
+     "goal_probability": 0.6574618136122183,
+     "condition_probabilities": [
+      0.9102358417681419
+     ],
+     "replan_probability": 0.48302112989008333,
+     "action": {
+      "id": "a0",
+      "operation": "click",
+      "target": "obj_b13b6dd15244"
+     },
+     "visual_wait_state": "NO_CHANGE",
+     "related_change": false,
+     "parser_ms": 2340.988831128925,
+     "decision_ms": 3571.3857458904386,
+     "reason": "no related visible effect before screen deadline; input not repeated"
+    }
+   ],
+   "final_screen_sha256": "5eda690cc8e25598844999e664380c3d276822433c09cee24d926229f4ec2efe"
+  }
+ ]
+}

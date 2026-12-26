@@ -339,10 +339,11 @@
   "NVIDIA-Nemotron-3.5-Decision-8B: text-only input"
  ],
  "conclusion": [
-  "CLEF-Flash 2/3 remains the best completion rate; both additional non-CLEF candidates completed 0/3.",
+  "Both candidates returned COMPLETED on 0/3. CLEF-Flash returned 2/3 on CPU and 1/3 on GPU (task-completion-gpu.json).",
   "d1-omni-600M: t1 clicked Beta (screen changed) then action confidence 0.35 < 0.55 -> LOW_CONFIDENCE; t2/t3 LOW_CONFIDENCE at step 0.",
   "OpenThai v1.5: t1 clicked Beta then clicked again with no effect -> NO_PROGRESS; t2 toggled repeatedly -> NO_PROGRESS (unchanged or repeated visual state); t3 LOW_CONFIDENCE at step 0.",
   "Same failure pattern as H2O: the completion noul stays below the 0.9 gate while the condition noul is high (OpenThai t1 0.24/0.93, t2 0.94 condition) so the model acts again and ends NO_PROGRESS/LOW_CONFIDENCE.",
   "Candidate time is not comparable with the CLEF baseline: candidates ran on GPU, CLEF baseline on CPU (GPU was occupied during that run). Completion counts use 3 tasks only."
- ]
+ ],
+ "raw_data_note": "Raw rows and final screens were deleted; whether the goal state was reached on screen was not recorded."
 }

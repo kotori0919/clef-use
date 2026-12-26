@@ -1076,13 +1076,18 @@ physical desktop readiness. All 24 original actor draft contents remain intact.
 
 - 2026-12-26 representative-task comparison (CPU because the GPU was occupied): CLEF-Flash
   2/3 COMPLETED (131.71 s, 144.92 s), H2O-Lightning Q8 llama.cpp 0/3 (t1/t2 NEEDS_REPLAN on
-  completion evidence, t3 NO_PROGRESS; 505-861 s). H2O on GPU stopped at step 0 with
-  replan 0.83-0.90 under four wording variants (reverted). The 63/63 corpus score has no noul
+  completion evidence, t3 NO_PROGRESS; 505-861 s). The GPU replan 0.83-0.90
+  probes are withdrawn: they ran before the fixture window was painted. The 63/63 corpus score has no noul
   labels. Evidence: `validation/2026-12-26/task-completion-comparison.json`.
 
 - 2026-12-26 additional non-CLEF candidates on the same three tasks (GPU, fixture waited
   4 s to settle): d1-omni-600M Q8 0/3 (LOW_CONFIDENCE 0.35-0.45), OpenThai-SystemOne-Vision
-  v1.5 Q8 0/3 (two NO_PROGRESS, one LOW_CONFIDENCE); CLEF-Flash 2/3 remains best. Not
+  v1.5 Q8 0/3 (two NO_PROGRESS, one LOW_CONFIDENCE); CLEF-Flash 2/3 on CPU, 1/3 on GPU. Not
   tested: StartLux, pplx flash v1.3, SenseNova, T-Decision (need patched/non-stock servers),
   OpenJev 27B (19.4 GB), Nemotron 8B (text only). Evidence:
   `validation/2026-12-26/other-candidate-task-completion.json`.
+
+- 2026-12-26 GPU rerun after settling: the goal state was on the final screen in 3/3 tasks
+  for both CLEF-Flash and H2O, but COMPLETED was returned 1/3 and 0/3. Next: measure the
+  `complete` gate on labelled finished and unfinished frames before changing it.
+  Evidence: `validation/2026-12-26/task-completion-gpu.json`.

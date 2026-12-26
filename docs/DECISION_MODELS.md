@@ -209,8 +209,8 @@ Data: `validation/2026-12-26/task-completion-comparison.json`.
   clicks landed (complete 0.844 < 0.9 while condition 0.954).
 - H2O-Lightning-4B Q8 llama.cpp CPU (one-way): 0/3 (t1/t2 NEEDS_REPLAN: complete 0.725/0.853
   against condition 0.916/0.911; t3 NO_PROGRESS after a no-effect third click); 505-861 s per task.
-- On GPU the same H2O endpoint answered `replan` at 0.83-0.90 on the first frame of `t1_beta`
-  (step 0 NEEDS_REPLAN) under four question-wording variants; the edit was reverted.
+- Withdrawn: the GPU `replan` 0.83-0.90 probes and their wording variants ran before the Tk
+  window was painted (repeat: 1 object, 0.827; after 5 s: 8 objects, 0.081).
 - The 63/63 field score covers choice and score fields only: the corpus has no noul labels, so
   completion/replan calibration of this serving path is not measured by that benchmark.
   H2O via one-way llama.cpp is not promoted; CLEF-Flash stays the default and
@@ -238,3 +238,19 @@ CLEF-Flash baseline from the earlier CPU run (2/3 COMPLETED):
 - Data: `validation/2026-12-26/other-candidate-task-completion.json`. Candidate times are
   GPU and not comparable with the CLEF CPU baseline; sample is 3 tasks.
 
+### Both models on GPU, 2026-12-26
+
+Same three tasks, one run each, 5 s settling. Data: `validation/2026-12-26/task-completion-gpu.json`.
+
+- Final screens show the goal state in 3/3 tasks for both models. The runtime returned
+  COMPLETED for CLEF-Flash 1/3 and H2O-Lightning 0/3.
+- At the first frame showing the result, `complete` was CLEF 0.896 / 0.924 / 0.781 and
+  H2O 0.736 / 0.851 / 0.657, against `COMPLETION_PROBABILITY = 0.9`; the condition
+  noul was 0.947-0.969 and 0.907-0.917. Completion recognition is the bottleneck here.
+- CLEF `t1_beta` passed on CPU (0.922) and missed on GPU NF4 (0.896), so its 2/3 and 1/3
+  are not a stable ranking.
+- H2O `t3_steps` clicked once more after `Done` was visible: a missed completion can
+  cause extra input.
+- Wall time: H2O 22.7-31.7 s with a loaded server; CLEF 40.1-44.8 s including a 22-25 s load.
+- No threshold was changed. These tasks have no negative cases, so they cannot show how
+  many false completions a lower gate would admit.

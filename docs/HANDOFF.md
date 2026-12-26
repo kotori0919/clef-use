@@ -1050,3 +1050,26 @@ Both preserved original config/model cache and removed launcher/runtime versions
 Windows final deferred result was UNINSTALLED. No physical GUI input occurred.
 monad global runtime was updated to 0.1.21; its doctor still requires DISPLAY for
 physical desktop readiness. All 24 original actor draft contents remain intact.
+
+### 2026-12-26 decision endpoint (0.1.57, branch codex/reactive-agent-contracts)
+
+- `decision_endpoint` config sends decisions to any HTTP `/v1/systemone` server
+  and skips the pinned CLEF worker, snapshot preflight and environment probe.
+  Endpoint answers cross the same `validate_answers` gate; the served choice
+  probability is the confidence because llama.cpp reports an untempered value
+  beside temperature-scaled probabilities. Diagnostics record the served model
+  id and `decision_backend: "http"`.
+- Measured on mathcat (RTX 3080 10GB, shared), authentic `corpus-native-v2.json`
+  (9 cases, 21 fields, 3 sequential repetitions): H2O-Lightning-4B Q8 via
+  llama.cpp b13721 at `-c 40960` 63/63 fields, warm median 426 ms; pinned
+  CLEF-Flash NF4 CUDA 60/63, warm median 389 ms. Not an isolated architecture
+  comparison. Evidence: `validation/2026-12-26/decision-endpoint-h2o.json`.
+- Isolated Xvfb run (`:99`, owned Tk buttons) selected the Beta button through
+  the endpoint, delivered the click and observed the label change; it ended
+  `NO_PROGRESS` because the served completion score stayed under the gate.
+- Repo moved to `kotori0919/clef-use`; the deploy gate had matched the old
+  owner and was fixed. No self-hosted runner is registered on the repo and the
+  host serving ftp.kotori9.dev (kodex9, 100.103.210.39:80) refuses SSH, so
+  public publication is blocked. `workflow_dispatch` release artifacts for
+  0.1.57 were built from 4305685; local weights/llama-server b13721 sit in
+  `~/.cache/clef-use/h2o-llama` (server stopped).

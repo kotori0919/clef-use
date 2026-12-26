@@ -1073,3 +1073,9 @@ physical desktop readiness. All 24 original actor draft contents remain intact.
   public publication is blocked. `workflow_dispatch` release artifacts for
   0.1.57 were built from 4305685; local weights/llama-server b13721 sit in
   `~/.cache/clef-use/h2o-llama` (server stopped).
+
+- 2026-12-26 representative-task comparison (CPU because the GPU was occupied): CLEF-Flash
+  2/3 COMPLETED (131.71 s, 144.92 s), H2O-Lightning Q8 llama.cpp 0/3 (t1/t2 NEEDS_REPLAN on
+  completion evidence, t3 NO_PROGRESS; 505-861 s). H2O on GPU stopped at step 0 with
+  replan 0.83-0.90 under four wording variants (reverted). The 63/63 corpus score has no noul
+  labels. Evidence: `validation/2026-12-26/task-completion-comparison.json`.

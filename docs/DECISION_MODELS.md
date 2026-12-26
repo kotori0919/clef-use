@@ -198,3 +198,20 @@ runtime selected the owned Tk button through the endpoint (served model
 change; it then finished `NO_PROGRESS` because the served `complete` score stayed below the
 completion gate and the second click had no effect. That is endpoint integration evidence,
 not a Skydive-parity or accuracy claim.
+
+### Representative-task completion, 2026-12-26
+
+Isolated Xvfb `:99` Tk fixture (Beta button, Enable checkbox, Start/Continue), three tasks,
+same configs for both models, both on CPU because an unrelated job held 8.8 GB of the GPU.
+Data: `validation/2026-12-26/task-completion-comparison.json`.
+
+- CLEF-Flash CPU BF16: 2/3 COMPLETED (t1 131.71 s, t2 144.92 s); t3 NEEDS_REPLAN after both
+  clicks landed (complete 0.844 < 0.9 while condition 0.954).
+- H2O-Lightning-4B Q8 llama.cpp CPU (one-way): 0/3 (t1/t2 NEEDS_REPLAN: complete 0.725/0.853
+  against condition 0.916/0.911; t3 NO_PROGRESS after a no-effect third click); 505-861 s per task.
+- On GPU the same H2O endpoint answered `replan` at 0.83-0.90 on the first frame of `t1_beta`
+  (step 0 NEEDS_REPLAN) under four question-wording variants; the edit was reverted.
+- The 63/63 field score covers choice and score fields only: the corpus has no noul labels, so
+  completion/replan calibration of this serving path is not measured by that benchmark.
+  H2O via one-way llama.cpp is not promoted; CLEF-Flash stays the default and
+  `decision_endpoint` remains opt-in.

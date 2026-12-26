@@ -10,6 +10,9 @@ import subprocess
 import sys
 import threading
 import time
+import unicodedata
+import urllib.error
+import urllib.request
 from contextlib import contextmanager, nullcontext
 from pathlib import Path
 
@@ -350,20 +353,73 @@ def decision_request(
 
 class DecisionBackend:
     def __init__(self, config: Config):
-        self.spec = DECISION_MODELS[config.decision_model]
-        self.worker = JsonWorker(
-            getattr(config, self.spec.python_field), self.spec.worker_kind, config
+        self.config = config
+        self.endpoint = config.decision_endpoint
+        self.spec = None if self.endpoint else DECISION_MODELS[config.decision_model]
+        if self.spec is not None:
+            self.worker = JsonWorker(
+                getattr(config, self.spec.python_field), self.spec.worker_kind, config
+            )
+
+    def _endpoint_request(self, request):
+        body = {
+            "state": request["state"],
+            "questions": request["questions"],
+            "images": ["data:image/png;base64," + request["image"]],
+        }
+        # llama.cpp's Qwen3.5 path does not apply the NFC normalizer itself.
+        data = unicodedata.normalize("NFC", json.dumps(body, ensure_ascii=False)).encode("utf-8")
+        http_request = urllib.request.Request(
+            self.endpoint.rstrip("/") + "/v1/systemone",
+            data=data,
+            headers={"Content-Type": "application/json"},
+            method="POST",
         )
+        try:
+            with urllib.request.urlopen(http_request, timeout=self.config.backend_timeout) as reply:
+                return json.load(reply)
+        except urllib.error.HTTPError as exc:
+            raise RuntimeError(f"decision endpoint returned HTTP {exc.code}") from None
+        except (urllib.error.URLError, OSError, ValueError) as exc:
+            raise RuntimeError(f"decision endpoint request failed: {type(exc).__name__}") from None
+
+    @staticmethod
+    def _served_choice_confidence(questions, reply):
+        # llama.cpp reports an untempered confidence beside temperature-scaled
+        # probabilities; the probability of the chosen option is the gate value.
+        answers = reply.get("answers")
+        if not isinstance(answers, dict):
+            return reply
+        normalized = dict(answers)
+        for name, question in questions.items():
+            answer = normalized.get(name)
+            probabilities = answer.get("probabilities") if isinstance(answer, dict) else None
+            if (
+                question["type"] == "choice"
+                and isinstance(probabilities, dict)
+                and answer.get("choice") in probabilities
+            ):
+                normalized[name] = {
+                    **answer,
+                    "confidence": probabilities[answer["choice"]],
+                }
+        return {**reply, "answers": normalized}
 
     def decide(self, observation, goal, candidates, history):
         request_metrics = {}
         request = decision_request(observation, goal, candidates, history, metrics=request_metrics)
-        reply = self.worker.request(request)
-        answers = validate_answers(
-            request["questions"],
-            reply,
-            answer_decimals=self.spec.answer_decimals,
-        )
+        if self.endpoint is not None:
+            reply = self._served_choice_confidence(
+                request["questions"], self._endpoint_request(request)
+            )
+            answers = validate_answers(request["questions"], reply)
+        else:
+            reply = self.worker.request(request)
+            answers = validate_answers(
+                request["questions"],
+                reply,
+                answer_decimals=self.spec.answer_decimals,
+            )
         choice = answers["action"]
         probabilities = choice.get("probabilities", {})
         from .decision_diagnostics import distribution_metrics
@@ -371,7 +427,8 @@ class DecisionBackend:
         diagnostics = distribution_metrics(probabilities)
         usage = reply.get("usage")
         input_tokens = usage.get("input_tokens") if isinstance(usage, dict) else None
-        valid_tokens = type(input_tokens) is int and 0 < input_tokens <= 8192
+        token_budget = self.config.decision_context_tokens if self.endpoint else 8192
+        valid_tokens = type(input_tokens) is int and 0 < input_tokens <= token_budget
         missing_tokens = usage is None or "input_tokens" not in usage
         diagnostics.update(
             **request_metrics,
@@ -379,7 +436,11 @@ class DecisionBackend:
             input_tokens_source=(
                 "SDK_USAGE" if valid_tokens else "UNAVAILABLE" if missing_tokens else "INVALID"
             ),
+            decision_backend="http" if self.endpoint else self.spec.worker_kind,
         )
+        # Record the served model identity, not the configured pinned name.
+        if isinstance(reply.get("model"), str):
+            diagnostics["decision_model"] = reply["model"]
         total = sum(probabilities.values())
         entropy = None
         if total > 0:
@@ -928,7 +989,12 @@ def runtime(config: Config, log_path=None):
 
         state_provider = WindowsStateProvider(state_provider)
 
-    for repo in (config.decision_model, "microsoft/OmniParser-v2.0"):
+    repos = [config.decision_model, "microsoft/OmniParser-v2.0"]
+    if config.decision_endpoint is not None:
+        # An external decision endpoint owns its model files; only the parser
+        # snapshot is a local runtime prerequisite.
+        repos.remove(config.decision_model)
+    for repo in repos:
         if not snapshot_path(config.model_dir, repo).is_dir():
             raise RuntimeError(
                 f"Model missing: run clef-use models download ({MODEL_REVISIONS[repo]})"

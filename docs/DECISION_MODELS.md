@@ -143,3 +143,58 @@ build 26200.9457 / Session 1 readbacks and macOS 15.7.9 ARM64 runner
 `37968411148` verify native fixture provenance, not live input or task E2E.
 The canonical d1 `DecisionBackend` also ran on the real macOS Confirm raster;
 its valid ACT/a0 result verifies adapter integration only, not action delivery.
+
+## Endpoint decision backend (any `/v1/systemone` server)
+
+`decision_endpoint` in `config.toml` selects a local or remote HTTP decision server
+and skips the pinned CLEF/d1 worker, its Python environment and its model snapshot
+preflight:
+
+```toml
+decision_endpoint = "http://127.0.0.1:18741"
+decision_context_tokens = 40960   # the server's context; usage above it is reported INVALID
+```
+
+`DecisionBackend` POSTs `{"state", "questions", "images": ["data:image/png;base64,..."]}`
+to `<endpoint>/v1/systemone` after NFC-normalizing the JSON text (llama.cpp's Qwen3.5
+tokenizer does not normalize itself). The same typed `choice`/`noul`/`score` answers go
+through the unchanged `validate_answers` gate. llama.cpp reports an untempered
+`confidence` beside temperature-scaled `probabilities`, so endpoint mode uses the
+served probability of the chosen option as the decision confidence. Step diagnostics
+record `decision_backend: "http"` and the served `model` string from the reply.
+
+`doctor` then probes only the OmniParser environment and omits the pinned decision
+snapshot from its inventory. `models prepare` still provisions the pinned workers.
+
+### llama.cpp example (H2O-Lightning-4B)
+
+```sh
+llama-server -hf h2oai/h2o-lightning-4b-gguf:Q8_0 --alias h2oai/h2o-lightning-4b \
+  -c 40960 -np 1 --no-kv-unified --image-max-tokens 1600 --port 18741
+```
+
+llama.cpp build 11773 or later is required for the native `/v1/systemone` decision
+endpoint. Its one-way reading has no calibration head and applies a per-type temperature:
+the benchmark page's bidirectional numbers (`h2oai/h2o-lightning-4b`) are not what this
+path serves.
+
+### Observed comparison, 2026-12-26
+
+mathcat GPU (RTX 3080 10GB, shared), `corpus-native-v2.json` (9 cases, 21 labelled fields,
+three sequential repetitions each, no fitting) posted to `/v1/systemone` in the endpoint's request shape.
+Not an isolated architecture effect: CLEF-Flash is the pinned Torch NF4/FP16 CUDA worker,
+H2O-Lightning is llama.cpp Q8_0 build b13721 (one-way, 40960 context) on the same GPU.
+
+- CLEF-Flash: 60/63 known fields, 0 false-completion choices, warm median 389 ms
+  (range 310–921 ms), GPU allocator peak 7.19 GB, worker RSS peak 8.58 GB.
+- H2O-Lightning-4B: 63/63 known fields, 0 false-completion choices, warm median 426 ms
+  (mean 598 ms, range 390–1088 ms), GPU 7.5 GB resident with the 40960 context.
+- Full runtime packets (up to 40 context objects, 16 candidates) used 13.5k–15.3k tokens,
+  so llama-server must run at `-c 40960`; a 16384 context reported usage above its budget.
+
+Evidence: `validation/2026-12-26/decision-endpoint-h2o.json`. On an isolated Xvfb display the
+runtime selected the owned Tk button through the endpoint (served model
+`h2oai/h2o-lightning-4b`, `SDK_USAGE` tokens), delivered the click, and observed the label
+change; it then finished `NO_PROGRESS` because the served `complete` score stayed below the
+completion gate and the second click had no effect. That is endpoint integration evidence,
+not a Skydive-parity or accuracy claim.

@@ -458,3 +458,127 @@ def test_clef_native_expected_score_rounding_is_bounded_not_clipped():
         validate_answers(
             {"progress": question}, {"answers": {"progress": answer}}, answer_decimals=4
         )
+
+
+def _endpoint_answers(model="h2oai/h2o-lightning-4b", tokens=1200):
+    return {
+        "model": model,
+        "usage": {"input_tokens": tokens, "output_tokens": 0},
+        "answers": {
+            "mode": {"choice": "WAIT", "confidence": 0.8},
+            "effect": {"noul": 0.1},
+            # llama.cpp reports an untempered confidence beside tempered probabilities.
+            "action": {
+                "choice": "a0",
+                "confidence": 0.777,
+                "probabilities": {"a0": 0.9, "a1": 0.1},
+            },
+            "complete": {"noul": 0.2},
+            "replan": {"noul": 0.3},
+            "unsafe": {"noul": 0.4},
+            "progress": {"score": 2.5},
+        },
+    }
+
+
+def test_http_decision_endpoint_replaces_pinned_worker_and_reports_served_model(monkeypatch):
+    import io
+    import json
+
+    from clef_use.backends import decision_request
+    from clef_use.schema import ActionCandidate
+
+    desktop = FixtureDesktop()
+    observation = Observation("epoch", desktop.capture(), desktop.parse(None))
+    contract = Contract(goal="Inspect")
+    candidates = (
+        ActionCandidate(
+            id="a0",
+            operation="click",
+            observation_id="epoch",
+            description="Click",
+            expected_effect="target_change",
+        ),
+        ActionCandidate(
+            id="a1",
+            operation="click",
+            observation_id="epoch",
+            description="Click again",
+            expected_effect="target_change",
+        ),
+    )
+    config = Config(decision_endpoint="http://127.0.0.1:8080/", decision_context_tokens=16384)
+    backend = DecisionBackend(config)
+    assert backend.spec is None and not hasattr(backend, "worker")
+    seen = {}
+
+    def urlopen(request, timeout):
+        assert request.get_method() == "POST"
+        seen["url"] = request.full_url
+        seen["timeout"] = timeout
+        seen["body"] = json.loads(request.data.decode("utf-8"))
+        return io.BytesIO(json.dumps(_endpoint_answers(tokens=12000)).encode())
+
+    monkeypatch.setattr("clef_use.backends.urllib.request.urlopen", urlopen)
+    decision = backend.decide(observation, contract, candidates, [])
+    assert seen["url"] == "http://127.0.0.1:8080/v1/systemone"
+    assert seen["timeout"] == config.backend_timeout
+    assert seen["body"]["images"] == [
+        "data:image/png;base64," + decision_request(observation, contract, candidates, [])["image"]
+    ]
+    assert "image" not in seen["body"]
+    assert set(seen["body"]["state"]) == set(
+        decision_request(observation, contract, candidates, [])["state"]
+    )
+    assert decision.mode == "WAIT" and decision.action == "a0" and decision.confidence == 0.9
+    assert decision.diagnostics["decision_backend"] == "http"
+    assert decision.diagnostics["decision_model"] == "h2oai/h2o-lightning-4b"
+    assert decision.diagnostics["input_tokens"] == 12000
+    assert decision.diagnostics["input_tokens_source"] == "SDK_USAGE"
+
+
+def test_http_decision_endpoint_refuses_invalid_answers_and_transport_failures(monkeypatch):
+    import io
+    import json
+    import urllib.error
+
+    desktop = FixtureDesktop()
+    observation = Observation("epoch", desktop.capture(), desktop.parse(None))
+    contract = Contract(goal="Inspect")
+    backend = DecisionBackend(Config(decision_endpoint="http://127.0.0.1:8080"))
+    reply = _endpoint_answers()
+    reply["answers"]["action"]["choice"] = "foreign"
+    monkeypatch.setattr(
+        "clef_use.backends.urllib.request.urlopen",
+        lambda *a, **k: io.BytesIO(json.dumps(reply).encode()),
+    )
+    with pytest.raises(ValueError, match="unsubmitted option"):
+        backend.decide(observation, contract, (), [])
+
+    def unavailable(*a, **k):
+        raise urllib.error.URLError("connection refused")
+
+    monkeypatch.setattr("clef_use.backends.urllib.request.urlopen", unavailable)
+    with pytest.raises(RuntimeError, match="decision endpoint request failed: URLError"):
+        backend.decide(observation, contract, (), [])
+
+
+def test_endpoint_mode_skips_local_decision_snapshot_preflight(tmp_path, monkeypatch):
+    from clef_use import backends
+    from clef_use.models import MODEL_REVISIONS
+
+    parser_snapshot = (
+        tmp_path
+        / "huggingface/hub/models--microsoft--OmniParser-v2.0/snapshots"
+        / MODEL_REVISIONS["microsoft/OmniParser-v2.0"]
+    )
+    parser_snapshot.mkdir(parents=True)
+    monkeypatch.setattr(backends, "DesktopCapture", lambda: object())
+    monkeypatch.setattr(backends, "OmniParserBackend", lambda config: object())
+    monkeypatch.setattr(backends, "DesktopAction", lambda: object())
+    monkeypatch.setattr("clef_use.runtime.SessionRuntime", lambda *a, **k: "runtime")
+    monkeypatch.setattr("clef_use.activity.ActivityOverlay", lambda *a, **k: None)
+    config = Config(decision_endpoint="http://127.0.0.1:8080", model_dir=tmp_path)
+    assert backends.runtime(config) == "runtime"
+    with pytest.raises(RuntimeError, match="Model missing"):
+        backends.runtime(Config(model_dir=tmp_path))

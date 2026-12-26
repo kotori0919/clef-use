@@ -106,6 +106,18 @@ def windows_desktop_probe():
 def doctor(capture: bool = True):
     config = load_config()
     permissions = mac_permissions()
+
+    def model_inventory(visual=False):
+        models = (
+            inventory(config.model_dir, config.decision_model, visual=True)
+            if visual
+            else inventory(config.model_dir, config.decision_model)
+        )
+        if config.decision_endpoint is not None:
+            # An external decision endpoint may serve any model; it is not a local file set.
+            models = [m for m in models if m.get("model") != config.decision_model]
+        return models
+
     report = {
         "python": sys.version.split()[0],
         "platform": sys.platform,
@@ -113,11 +125,11 @@ def doctor(capture: bool = True):
             module: importlib.util.find_spec(module) is not None
             for module in ("mcp", "PIL", "mss", "pyautogui", "pyperclip")
         },
-        "models": inventory(config.model_dir, config.decision_model),
+        "models": model_inventory(),
         "permissions": permissions,
     }
     if config.visual_grounding:
-        report["models"] = inventory(config.model_dir, config.decision_model, visual=True)
+        report["models"] = model_inventory(visual=True)
         report["visual_grounding"] = {
             "model": config.visual_model,
             "revision": config.visual_revision,
@@ -136,25 +148,32 @@ def doctor(capture: bool = True):
     except (ValueError, RuntimeError, OSError, subprocess.TimeoutExpired) as exc:
         report["deployment_profile"] = {"status": "ERROR", "reason": str(exc)}
         requested = config.device
-    decision_spec = DECISION_MODELS[config.decision_model]
-    report["decision_model"] = config.decision_model
-    report["ml_environments"] = {
-        decision_spec.worker_kind: ml_environment_probe(
-            getattr(config, decision_spec.python_field) or sys.executable,
-            decision_spec.worker_kind,
-            requested,
-            config.quantization,
-            config.rocm_arch,
-        ),
-        "omni": ml_environment_probe(
-            config.omni_python or sys.executable,
-            "omni",
-            config.parser_device,
-            "none",
-            config.rocm_arch,
-        ),
-    }
-    decision_environment = report["ml_environments"][decision_spec.worker_kind]
+    omni_environment = ml_environment_probe(
+        config.omni_python or sys.executable,
+        "omni",
+        config.parser_device,
+        "none",
+        config.rocm_arch,
+    )
+    if config.decision_endpoint is not None:
+        report["decision_model"] = None
+        report["decision_endpoint"] = config.decision_endpoint
+        report["ml_environments"] = {"omni": omni_environment}
+        decision_environment = {"backend": "http"}
+    else:
+        decision_spec = DECISION_MODELS[config.decision_model]
+        report["decision_model"] = config.decision_model
+        report["ml_environments"] = {
+            decision_spec.worker_kind: ml_environment_probe(
+                getattr(config, decision_spec.python_field) or sys.executable,
+                decision_spec.worker_kind,
+                requested,
+                config.quantization,
+                config.rocm_arch,
+            ),
+            "omni": omni_environment,
+        }
+        decision_environment = report["ml_environments"][decision_spec.worker_kind]
     report["acceleration"] = {
         key: decision_environment.get(key)
         for key in ("backend", "device", "hip", "device_operation")

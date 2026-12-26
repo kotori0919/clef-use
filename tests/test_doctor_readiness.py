@@ -164,3 +164,40 @@ def test_cached_weights_do_not_hide_missing_caption_code_or_joint_head_config(tm
     observed = {m["model"]: m for m in inventory(tmp_path, "Cloudflare/clef-flash")}
     assert observed["Cloudflare/clef-flash"]["missing"] == ["joint_head_config.json"]
     assert observed["microsoft/Florence-2-base-ft"]["missing"] == ["modeling_florence2.py"]
+
+
+def test_doctor_endpoint_mode_skips_pinned_decision_probe_and_inventory(monkeypatch):
+    from clef_use import doctor as diagnostics
+    from clef_use.config import Config
+
+    config = Config(decision_endpoint="http://127.0.0.1:8080")
+    monkeypatch.setattr(diagnostics, "load_config", lambda: config)
+    monkeypatch.setattr(diagnostics.sys, "platform", "linux")
+    monkeypatch.setattr("clef_use.deployment_profiles.host_system", lambda: "linux")
+    monkeypatch.setattr(
+        diagnostics,
+        "inventory",
+        lambda *_, **__: [
+            {"model": config.decision_model, "available": False},
+            {"model": "microsoft/OmniParser-v2.0", "available": True},
+        ],
+    )
+    kinds = []
+    monkeypatch.setattr(
+        diagnostics,
+        "ml_environment_probe",
+        lambda _p, kind, *_: kinds.append(kind) or {"status": "OBSERVED", "ready": True},
+    )
+    monkeypatch.setattr(
+        diagnostics, "omni_source_probe", lambda _: {"status": "OBSERVED", "ready": True}
+    )
+
+    async def tools():
+        return []
+
+    monkeypatch.setattr(diagnostics, "mcp_probe", tools)
+    report = diagnostics.doctor(capture=False)
+    assert kinds == ["omni"]
+    assert report["decision_model"] is None
+    assert report["decision_endpoint"] == "http://127.0.0.1:8080"
+    assert [m.get("model") for m in report["models"]] == ["microsoft/OmniParser-v2.0"]

@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Add `decision_endpoint` to send decisions to any `/v1/systemone` HTTP server
+  (for example llama.cpp serving `h2oai/h2o-lightning-4b`), without the pinned
+  CLEF worker, model snapshot preflight or Python environment probe. Endpoint
+  mode records the served model id and backend in step diagnostics and uses the
+  served choice probability as the confidence gate value. On the authentic
+  9-case corpus H2O-Lightning-4B Q8 answered 63/63 fields vs 60/63 for
+  CLEF-Flash NF4 (warm median 426 ms vs 389 ms); isolated Xvfb run verified
+  click delivery through the endpoint, not Skydive parity.
+
 - Verify immutable .56 CI15/15 and all69 source/guide payload files/contracts.
   Confirm native first/update/CURRENT and checksum/download/smoke failure
   preservation. Keep actual .56 separate from synthetic .57 and shared desktop,

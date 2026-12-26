@@ -59,7 +59,7 @@ jobs:
   deploy:
     needs: assemble
     if: >-
-      github.repository == 'snowman0919/clef-use' &&
+      github.repository == 'kotori0919/clef-use' &&
       vars.CLEF_DEPLOY_ENABLED == 'true' &&
       (startsWith(github.ref, 'refs/tags/v') || github.ref == 'refs/heads/main')
     runs-on: [self-hosted, Linux, clef-use-deploy]

@@ -46,6 +46,10 @@ def state_dir() -> Path:
 
 class Config(StrictModel):
     decision_model: DecisionModel = DEFAULT_DECISION_MODEL
+    # When set, decision_model and its pinned worker are unused and every
+    # decision is posted to this http(s) base URL's /v1/systemone endpoint.
+    decision_endpoint: str | None = Field(default=None, pattern=r"^https?://\S+$")
+    decision_context_tokens: int = Field(default=8192, ge=512, le=131072)
     device: Literal["auto", "cpu", "cuda", "rocm", "xpu", "mps"] = "auto"
     cpu_compute_dtype: Literal["float32", "bfloat16"] = "float32"
     parser_device: Literal["auto", "cpu", "cuda", "rocm", "xpu", "mps"] = "auto"
@@ -85,6 +89,7 @@ class Config(StrictModel):
     visual_refinement_retries: int = Field(default=2, ge=0, le=4)
     visual_stale_retries: int = Field(default=2, ge=0, le=4)
     activity_overlay: bool = True
+    blender_state_socket: Path | None = None
     debug: bool = False
 
 

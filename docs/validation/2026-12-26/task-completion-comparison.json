@@ -1,0 +1,438 @@
+{
+ "date": "2026-12-26",
+ "host": {
+  "cpu": "AMD Ryzen 7 9700X",
+  "ram_gib": 29,
+  "gpu": "NVIDIA GeForce RTX 3080 10GB (occupied by an unrelated job during the comparison; both models ran on CPU)"
+ },
+ "scope": "representative-task completion comparison on an isolated Xvfb :99 Tk fixture, CPU for both models; not full Skydive parity and not deployment",
+ "source_base_commit": "809b7ac",
+ "fixture": {
+  "path": "/home/monad/.hermes/cache/scratch/cmp/gui/app.py",
+  "tasks": [
+   {
+    "id": "t1_beta",
+    "goal": "Click the Beta button",
+    "success": "the Beta button label shows OK"
+   },
+   {
+    "id": "t2_enable",
+    "goal": "Enable the Enable checkbox",
+    "success": "the status label shows enabled: yes"
+   },
+   {
+    "id": "t3_steps",
+    "goal": "Click Start and then Continue",
+    "success": "the status label shows Done"
+   }
+  ]
+ },
+ "conditions": {
+  "clef": "Cloudflare/clef-flash, device=cpu, quantization=none, cpu_compute_dtype=bfloat16, ml_profile=linux-cpu",
+  "h2o": "h2oai/h2o-lightning-4b GGUF Q8_0 via llama.cpp b13721 llama-server /v1/systemone, -ngl 0 --device none -t 6 -c 40960, Q8_0 mmproj f16",
+  "runtime": "clef-use codex/reactive-agent-contracts @ 809b7ac (unmodified in comparison); visual_grounding=false, activity_overlay=false"
+ },
+ "clef": {
+  "t1_beta": {
+   "wall_seconds": 131.71,
+   "exit_code": 0,
+   "status": "COMPLETED",
+   "reason": "goal and conditions verified on two fresh observations",
+   "rounds": 3,
+   "steps": 1,
+   "rows": [
+    {
+     "step": 1,
+     "decision_mode": "ACT",
+     "mode_confidence": 0.8489,
+     "confidence": 0.9187,
+     "goal_probability": 0.2705,
+     "condition_probabilities": [
+      0.0209
+     ],
+     "replan_probability": 0.0333,
+     "effect_probability": 0.0876,
+     "action": {
+      "id": "a0",
+      "operation": "click",
+      "target": "obj_6a81d3268563"
+     },
+     "visual_wait_state": "STABLE",
+     "related_change": true,
+     "decision_ms": 41206.59946696833,
+     "reason": null
+    },
+    {
+     "step": 1,
+     "decision_mode": "COMPLETED",
+     "mode_confidence": 0.8091,
+     "confidence": 0.6382,
+     "goal_probability": 0.9225,
+     "condition_probabilities": [
+      0.9627
+     ],
+     "replan_probability": 0.1002,
+     "effect_probability": 0.6868,
+     "action": null,
+     "visual_wait_state": "STABLE",
+     "related_change": false,
+     "decision_ms": 41651.88416512683,
+     "reason": null
+    },
+    {
+     "step": 1,
+     "decision_mode": "COMPLETED",
+     "mode_confidence": 0.8157,
+     "confidence": 0.7512,
+     "goal_probability": 0.9196,
+     "condition_probabilities": [
+      0.9659
+     ],
+     "replan_probability": 0.0914,
+     "effect_probability": 0.5581,
+     "action": null,
+     "visual_wait_state": null,
+     "related_change": null,
+     "decision_ms": 36285.282449098304,
+     "reason": "goal and conditions verified on two fresh observations"
+    }
+   ]
+  },
+  "t2_enable": {
+   "wall_seconds": 144.92,
+   "exit_code": 0,
+   "status": "COMPLETED",
+   "reason": "goal and conditions verified on two fresh observations",
+   "rounds": 3,
+   "steps": 1,
+   "rows": [
+    {
+     "step": 1,
+     "decision_mode": "ACT",
+     "mode_confidence": 0.8513,
+     "confidence": 0.9084,
+     "goal_probability": 0.0437,
+     "condition_probabilities": [
+      0.0119
+     ],
+     "replan_probability": 0.1251,
+     "effect_probability": 0.0564,
+     "action": {
+      "id": "a0",
+      "operation": "click",
+      "target": "obj_fc6d9d8c68c9"
+     },
+     "visual_wait_state": "STABLE",
+     "related_change": true,
+     "decision_ms": 43297.23444697447,
+     "reason": null
+    },
+    {
+     "step": 1,
+     "decision_mode": "COMPLETED",
+     "mode_confidence": 0.8188,
+     "confidence": 0.4006,
+     "goal_probability": 0.9363,
+     "condition_probabilities": [
+      0.9724
+     ],
+     "replan_probability": 0.1515,
+     "effect_probability": 0.7773,
+     "action": null,
+     "visual_wait_state": "STABLE",
+     "related_change": false,
+     "decision_ms": 48187.67883302644,
+     "reason": null
+    },
+    {
+     "step": 1,
+     "decision_mode": "COMPLETED",
+     "mode_confidence": 0.8611,
+     "confidence": 0.5711,
+     "goal_probability": 0.9247,
+     "condition_probabilities": [
+      0.973
+     ],
+     "replan_probability": 0.1535,
+     "effect_probability": 0.6442,
+     "action": null,
+     "visual_wait_state": null,
+     "related_change": null,
+     "decision_ms": 40673.56290505268,
+     "reason": "goal and conditions verified on two fresh observations"
+    }
+   ]
+  },
+  "t3_steps": {
+   "wall_seconds": 133.75,
+   "exit_code": 2,
+   "status": "NEEDS_REPLAN",
+   "reason": "proposed completion lacks required visible condition evidence",
+   "rounds": 3,
+   "steps": 2,
+   "rows": [
+    {
+     "step": 1,
+     "decision_mode": "ACT",
+     "mode_confidence": 0.8259,
+     "confidence": 0.8045,
+     "goal_probability": 0.0327,
+     "condition_probabilities": [
+      0.0094
+     ],
+     "replan_probability": 0.1357,
+     "effect_probability": 0.069,
+     "action": {
+      "id": "a0",
+      "operation": "click",
+      "target": "obj_7f12cadfd28d"
+     },
+     "visual_wait_state": "STABLE",
+     "related_change": true,
+     "decision_ms": 41470.25088709779,
+     "reason": null
+    },
+    {
+     "step": 2,
+     "decision_mode": "ACT",
+     "mode_confidence": 0.8311,
+     "confidence": 0.8225,
+     "goal_probability": 0.0246,
+     "condition_probabilities": [
+      0.0108
+     ],
+     "replan_probability": 0.2276,
+     "effect_probability": 0.6169,
+     "action": {
+      "id": "a0",
+      "operation": "click",
+      "target": "obj_2c68a52302c1"
+     },
+     "visual_wait_state": "STABLE",
+     "related_change": false,
+     "decision_ms": 38650.58761416003,
+     "reason": null
+    },
+    {
+     "step": 2,
+     "decision_mode": "COMPLETED",
+     "mode_confidence": 0.6015,
+     "confidence": 0.5613,
+     "goal_probability": 0.8444,
+     "condition_probabilities": [
+      0.9543
+     ],
+     "replan_probability": 0.3294,
+     "effect_probability": 0.1587,
+     "action": null,
+     "visual_wait_state": null,
+     "related_change": null,
+     "decision_ms": 38118.6324309092,
+     "reason": "proposed completion lacks required visible condition evidence"
+    }
+   ]
+  }
+ },
+ "h2o": {
+  "t1_beta": {
+   "wall_seconds": 509.87,
+   "exit_code": 2,
+   "status": "NEEDS_REPLAN",
+   "reason": "proposed completion lacks required visible condition evidence",
+   "rounds": 2,
+   "steps": 1,
+   "rows": [
+    {
+     "step": 1,
+     "decision_mode": "ACT",
+     "mode_confidence": 0.9335027425926051,
+     "confidence": 0.9210955379296927,
+     "goal_probability": 0.075020303618063,
+     "condition_probabilities": [
+      0.09072112457630548
+     ],
+     "replan_probability": 0.08198900533766763,
+     "effect_probability": 0.08870142898306363,
+     "action": {
+      "id": "a0",
+      "operation": "click",
+      "target": "obj_6a81d3268563"
+     },
+     "visual_wait_state": "STABLE",
+     "related_change": true,
+     "decision_ms": 233694.15150908753,
+     "reason": null
+    },
+    {
+     "step": 1,
+     "decision_mode": "COMPLETED",
+     "mode_confidence": 0.6036017750963089,
+     "confidence": 0.9026627831969077,
+     "goal_probability": 0.7253374485555575,
+     "condition_probabilities": [
+      0.9163567919576048
+     ],
+     "replan_probability": 0.26041633766546957,
+     "effect_probability": 0.316136988914618,
+     "action": null,
+     "visual_wait_state": null,
+     "related_change": null,
+     "decision_ms": 263372.25270294584,
+     "reason": "proposed completion lacks required visible condition evidence"
+    }
+   ]
+  },
+  "t2_enable": {
+   "wall_seconds": 505.36,
+   "exit_code": 2,
+   "status": "NEEDS_REPLAN",
+   "reason": "proposed completion lacks required visible condition evidence",
+   "rounds": 2,
+   "steps": 1,
+   "rows": [
+    {
+     "step": 1,
+     "decision_mode": "ACT",
+     "mode_confidence": 0.9305754787217274,
+     "confidence": 0.9126455528752173,
+     "goal_probability": 0.07329012885923336,
+     "condition_probabilities": [
+      0.08436788984816028
+     ],
+     "replan_probability": 0.15166458980565864,
+     "effect_probability": 0.07916186138691432,
+     "action": {
+      "id": "a0",
+      "operation": "click",
+      "target": "obj_fc6d9d8c68c9"
+     },
+     "visual_wait_state": "STABLE",
+     "related_change": true,
+     "decision_ms": 242342.14494284242,
+     "reason": null
+    },
+    {
+     "step": 1,
+     "decision_mode": "COMPLETED",
+     "mode_confidence": 0.9182448315995373,
+     "confidence": 0.6220864042985069,
+     "goal_probability": 0.8532847495443515,
+     "condition_probabilities": [
+      0.9105782734248764
+     ],
+     "replan_probability": 0.21120445454482767,
+     "effect_probability": 0.48779718706430925,
+     "action": null,
+     "visual_wait_state": null,
+     "related_change": null,
+     "decision_ms": 250504.78107482195,
+     "reason": "proposed completion lacks required visible condition evidence"
+    }
+   ]
+  },
+  "t3_steps": {
+   "wall_seconds": 861.09,
+   "exit_code": 2,
+   "status": "NO_PROGRESS",
+   "reason": "no related visible effect before screen deadline; input not repeated",
+   "rounds": 3,
+   "steps": 3,
+   "rows": [
+    {
+     "step": 1,
+     "decision_mode": "ACT",
+     "mode_confidence": 0.9307654256432584,
+     "confidence": 0.879366258972049,
+     "goal_probability": 0.07186531587593142,
+     "condition_probabilities": [
+      0.07761836324118125
+     ],
+     "replan_probability": 0.1694444060587069,
+     "effect_probability": 0.08345845225507553,
+     "action": {
+      "id": "a0",
+      "operation": "click",
+      "target": "obj_7f12cadfd28d"
+     },
+     "visual_wait_state": "STABLE",
+     "related_change": true,
+     "decision_ms": 200512.08688900806,
+     "reason": null
+    },
+    {
+     "step": 2,
+     "decision_mode": "ACT",
+     "mode_confidence": 0.9092661056198454,
+     "confidence": 0.7919706941233567,
+     "goal_probability": 0.1047631975066153,
+     "condition_probabilities": [
+      0.07901144386062513
+     ],
+     "replan_probability": 0.5438168343168888,
+     "effect_probability": 0.44692517486618666,
+     "action": {
+      "id": "a0",
+      "operation": "click",
+      "target": "obj_2c68a52302c1"
+     },
+     "visual_wait_state": "STABLE",
+     "related_change": false,
+     "decision_ms": 307088.6833788827,
+     "reason": null
+    },
+    {
+     "step": 3,
+     "decision_mode": "ACT",
+     "mode_confidence": 0.7254293320837514,
+     "confidence": 0.6775402880805178,
+     "goal_probability": 0.6621245193542942,
+     "condition_probabilities": [
+      0.9118508088654149
+     ],
+     "replan_probability": 0.46945053462136066,
+     "effect_probability": 0.32607075786720113,
+     "action": {
+      "id": "a0",
+      "operation": "click",
+      "target": "obj_b13b6dd15244"
+     },
+     "visual_wait_state": "NO_CHANGE",
+     "related_change": false,
+     "decision_ms": 333230.40707595646,
+     "reason": "no related visible effect before screen deadline; input not repeated"
+    }
+   ]
+  }
+ },
+ "probe_h2o_gpu": {
+  "display": ":98",
+  "scope": "single-task probe with the same fixture on GPU (llama-server 18741, -ngl 99); replan wording variants all yielded NEEDS_REPLAN at step 0",
+  "variants": {
+   "original_wording": {
+    "decision_mode": "ACT",
+    "mode_confidence": 0.5924,
+    "replan_probability": 0.896
+   },
+   "v2_ask_for_missing_information": {
+    "replan_probability": 0.868
+   },
+   "v3_blocked_by_missing_information": {
+    "replan_probability": 0.882
+   },
+   "v4_original_short": {
+    "replan_probability": 0.827
+   }
+  },
+  "note": "prompt wording changes did not move replan probability below the 0.8 gate; edit reverted, no code change shipped",
+  "variants_note": "all four variants produced NEEDS_REPLAN at step 0 (replan >= 0.8); prompt edit reverted, no code change shipped",
+  "invalidated": "Probes started without waiting for the Tk window. A repeat without settling saw 1 object and replan 0.827; with 5 s settling 8 objects and replan 0.081. The wording variants therefore say nothing about H2O or the prompt. See task-completion-gpu.json."
+ },
+ "conclusion": [
+  "CLEF-Flash CPU: 2/3 COMPLETED (t1 131.71 s, t2 144.92 s), t3 NEEDS_REPLAN (goal 0.844 < 0.9).",
+  "H2O-Lightning-4B Q8 llama.cpp CPU: 0/3 completed (t1/t2 NEEDS_REPLAN on completion evidence, t3 NO_PROGRESS); 500-860 s per task.",
+  "The 63/63 field score in decision-endpoint-h2o.json covers choice/score fields only; the corpus has no noul (complete/replan) labels, which is where H2O failed here.",
+  "No runtime contract change: the completion gate (goal and all conditions >= 0.9) and the NO_CHANGE -> NO_PROGRESS behaviour are covered by existing tests and unchanged.",
+  "Default decision model remains Cloudflare/clef-flash; decision_endpoint is opt-in."
+ ],
+ "raw_data_note": "The scratch directory holding this run's fixture and raw rows was deleted; only the rows in this file remain. The recreated fixture is in task-completion-gpu.json raw_dir."
+}

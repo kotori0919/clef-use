@@ -1,0 +1,193 @@
+{
+  "date": "2026-12-26",
+  "host": {
+    "gpu": "NVIDIA GeForce RTX 3080 10GB (shared)",
+    "cpu": "AMD Ryzen 7 9700X",
+    "ram_gib": 29
+  },
+  "scope": "decision endpoint backend unit + authentic replay + isolated Xvfb native input run; not full Skydive parity and not public deployment",
+  "source_base_commit": "e307fea554d874dc92cd588a5a55afbeb9ba0c69",
+  "corpus": {
+    "path": "/home/monad/develop/clef-use-reici-goal/reici-production/decision-backend-benchmark/corpus-native-v2.json",
+    "sha256": "88f2427f3179a8ab513f68d990f0c288a97c6ad063651be03906cea937394577",
+    "cases": 9,
+    "labelled_fields": 21,
+    "repetitions": 3
+  },
+  "baseline_clef_flash_nf4_cuda": {
+    "status": "OK",
+    "precision": "4bit",
+    "load_seconds": 22.78,
+    "summary": {
+      "samples": 27,
+      "known_fields": 63,
+      "correct_fields": 60,
+      "field_accuracy": 0.9523809523809523,
+      "false_completions": 0,
+      "cold_latency_ms": 1651.1530021671206,
+      "warm_latency_ms_mean": 475.4689121260666,
+      "warm_latency_ms_median": 389.04053589794785,
+      "warm_latency_ms_stdev": 171.6449805750457,
+      "warm_latency_ms_range": [
+        309.5159800723195,
+        921.2259331252426
+      ],
+      "worker_peak_rss_bytes": 8583081984,
+      "gpu_peak_allocated_bytes": 7185471488
+    },
+    "worker": {
+      "decision_model": "Cloudflare/clef-flash",
+      "model_revision": "17f0b0ad64efb65d273590632833508766b2aae6",
+      "compute_dtype": "float16",
+      "device": "cuda",
+      "quantized_modules": 248
+    },
+    "raw_report": "/home/monad/develop/clef-use-reici-goal/reici-production/decision-backend-benchmark/replay-2026-12-26/clef-baseline-native-v2.json",
+    "raw_report_sha256": "306913951af395e95e25374027180163af98214cff57d07cae078461dceb6b82"
+  },
+  "candidate_h2o_lightning_4b_llamacpp_q8": {
+    "model_repo": "h2oai/h2o-lightning-4b-gguf@7b02f9d44f34355cdcc7388704154f546aa5dedd",
+    "weights": {
+      "h2o-lightning-4b-Q8_0.gguf": "0bca1f27fd7efd3b74f902d97bb50e3ccbf4e1a41df09a283a65abba4978df54",
+      "mmproj-lightning-f16.gguf": "ff1270df723c5b4d5d47667749a3689fd3bcd15181388b42cc8bdf41b96b1298"
+    },
+    "binary": {
+      "llama.cpp": "b13721 (9835ebd03) ubuntu cuda 12.8 x64",
+      "sha256": "e83d6a49e4b885151b1c6c144d679e3362d7cc3992bb914f928811daf39ec141"
+    },
+    "serving": {
+      "precision": "Q8_0",
+      "attention": "one-way causal (no calibration head)",
+      "context": 40960,
+      "image_max_tokens": 1600,
+      "gpu_resident_mib": 7512
+    },
+    "summary": {
+      "model": "h2oai/h2o-lightning-4b",
+      "served_via": "llama-server b13721 Q8_0, one-way, -c 40960",
+      "samples": 27,
+      "known_fields": 63,
+      "correct_fields": 63,
+      "false_completions": 0,
+      "warm_latency_ms_median": 426.00819445215166,
+      "warm_latency_ms_mean": 597.8471868179945,
+      "warm_latency_ms_range": [
+        390.2117309626192,
+        1087.6831461209804
+      ],
+      "cold_latency_ms": 785.0941908545792
+    },
+    "raw_report": "/home/monad/develop/clef-use-reici-goal/reici-production/decision-backend-benchmark/replay-2026-12-26/h2o-native-v2.json",
+    "raw_report_sha256": "ff89ffe04a986876c37902592f974b34c93ee9780af3154e54acd359e12638dc"
+  },
+  "live_isolated_xvfb_run": {
+    "display": ":99",
+    "gui": "owned Tk fixture: Alpha/Beta/Gamma buttons, Beta text becomes Beta OK on click",
+    "config": {
+      "decision_endpoint": "http://127.0.0.1:18741",
+      "decision_context_tokens": 40960,
+      "visual_grounding": false,
+      "activity_overlay": false,
+      "debug": true
+    },
+    "goal": "Press the Beta button once",
+    "success_conditions": [
+      "the Beta button label shows OK"
+    ],
+    "max_steps": 5,
+    "result": {
+      "status": "NO_PROGRESS",
+      "reason": "no related visible effect before screen deadline; input not repeated",
+      "rounds": 2,
+      "steps": 2,
+      "confidence": 0.9301919933337448
+    },
+    "steps": [
+      {
+        "reason": null,
+        "mode": "STRUCTURED",
+        "decision_mode": "ACT",
+        "mode_confidence": 0.9213101219027431,
+        "confidence": 0.9336380355239522,
+        "goal_probability": 0.08008218768717491,
+        "condition_probabilities": [
+          0.08650094056655129
+        ],
+        "parser_ms": 18173.3,
+        "decision_ms": 3235.6,
+        "execution_ms": 141.3,
+        "execution_ok": true,
+        "action": {
+          "id": "a0",
+          "operation": "click",
+          "target": "obj_6d58e956dd59"
+        },
+        "expected_effect": "content_change",
+        "visual_wait_state": "STABLE",
+        "related_change": true,
+        "state_change_score": 0.0009782135076252722,
+        "served_decisions": [
+          {
+            "backend": "http",
+            "model": "h2oai/h2o-lightning-4b",
+            "input_tokens": 13536,
+            "input_tokens_source": "SDK_USAGE",
+            "mode": "ACT",
+            "action": "a0",
+            "goal_probability": 0.08008218768717491,
+            "condition_probabilities": [
+              0.08650094056655129
+            ]
+          }
+        ]
+      },
+      {
+        "reason": "no related visible effect before screen deadline; input not repeated",
+        "mode": "STRUCTURED",
+        "decision_mode": "ACT",
+        "mode_confidence": 0.6129787273094338,
+        "confidence": 0.9301919933337448,
+        "goal_probability": 0.2465177435483614,
+        "condition_probabilities": [
+          0.9085728743974985
+        ],
+        "parser_ms": 3941.4,
+        "decision_ms": 3372.6,
+        "execution_ms": 104.9,
+        "execution_ok": true,
+        "action": {
+          "id": "a0",
+          "operation": "click",
+          "target": "obj_d03ed3c6806c"
+        },
+        "expected_effect": "content_change",
+        "visual_wait_state": "NO_CHANGE",
+        "related_change": false,
+        "state_change_score": null,
+        "served_decisions": [
+          {
+            "backend": "http",
+            "model": "h2oai/h2o-lightning-4b",
+            "input_tokens": 15321,
+            "input_tokens_source": "SDK_USAGE",
+            "mode": "ACT",
+            "action": "a0",
+            "goal_probability": 0.2465177435483614,
+            "condition_probabilities": [
+              0.9085728743974985
+            ]
+          }
+        ]
+      }
+    ],
+    "screenshot_sha256": "c2f646836ecff9ed07fa4bd6c8524aba535ad7769ddcd2d1403bf7a6bcd4ebea",
+    "independently_observed_label": "Beta OK",
+    "steps_jsonl": "/home/monad/develop/clef-use-reici-goal/reici-production/decision-backend-benchmark/replay-2026-12-26/live/steps.jsonl",
+    "screenshot": "/home/monad/develop/clef-use-reici-goal/reici-production/decision-backend-benchmark/replay-2026-12-26/live/final.png"
+  },
+  "unit_and_regression": {
+    "targeted": "59 passed (test_decision_models, test_doctor_readiness, test_decision_context)",
+    "full_suite": "1762 passed, 58 skipped (TMPDIR set to a short path; default scratch TMPDIR exceeds the AF_UNIX path limit for one Blender observer test)",
+    "lint": "ruff check and format pass"
+  }
+}

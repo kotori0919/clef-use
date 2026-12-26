@@ -1,0 +1,349 @@
+{
+ "date": "2026-12-26",
+ "host": {
+  "cpu": "AMD Ryzen 7 9700X",
+  "ram_gib": 29,
+  "gpu": "NVIDIA GeForce RTX 3080 10GB (free during these runs)"
+ },
+ "scope": "additional non-CLEF decision candidates on the same isolated Xvfb :99 Tk fixture and tasks as task-completion-comparison.json; not Skydive parity and not deployment",
+ "source_base_commit": "046116d",
+ "fixture": "same as task-completion-comparison.json (t1_beta, t2_enable, t3_steps; Xvfb :99, 1200x800)",
+ "baseline_clef": {
+  "note": "from task-completion-comparison.json (same fixture/tasks, CLEF-Flash CPU BF16 at 809b7ac)",
+  "completed": "2/3",
+  "t1_beta": "COMPLETED 131.71 s",
+  "t2_enable": "COMPLETED 144.92 s",
+  "t3_steps": "NEEDS_REPLAN 133.75 s"
+ },
+ "conditions": {
+  "server": "llama.cpp b13721 llama-server /v1/systemone (GPU -ngl 99)",
+  "runtime": "clef-use codex/reactive-agent-contracts @ 046116d; visual_grounding=false, activity_overlay=false, debug=true, backend_timeout=300",
+  "d1_omni": "LiquidAI/d1-omni-600M-GGUF Q8_0 @ 8eb2d2a1c5404bba8a34a88bd8e159c242197d51; -c 40960 -b 16384 -ub 16384 --no-kv-unified --image-max-tokens 1600",
+  "openthai": "iapp/OpenThai-SystemOne-Vision-GGUF v1.5 Q8_0 @ 6777dad6d8a5dac51a9b7ee6c8c8788a4446c95b (sha256 of both GGUFs match the card); -c 32768 -b 16384 -ub 16384 --no-kv-unified --image-max-tokens 1600",
+  "fixture_settle": "4 s after restart (a 1 s decision made the initial Tk paint look like a screen change during decision; recorded only on the first attempt, not counted)"
+ },
+ "candidates": {
+  "LiquidAI/d1-omni-600M": {
+   "completed": "0/3",
+   "tasks": {
+    "t1_beta": {
+     "wall_seconds": 15.49,
+     "exit_code": 2,
+     "status": "LOW_CONFIDENCE",
+     "reason": "action confidence below threshold",
+     "rounds": 2,
+     "steps": 1,
+     "rows": [
+      {
+       "step": 1,
+       "decision_mode": "ACT",
+       "mode_confidence": 0.7920105384093654,
+       "confidence": 0.6094186652758803,
+       "goal_probability": 0.3800720469596932,
+       "condition_probabilities": [
+        0.16906507933401727
+       ],
+       "replan_probability": 0.3466106231654032,
+       "effect_probability": 0.3459053196223512,
+       "action": {
+        "id": "a0",
+        "operation": "click",
+        "target": "obj_6a81d3268563"
+       },
+       "visual_wait_state": "STABLE",
+       "related_change": true,
+       "decision_ms": 895.7812669686973,
+       "reason": null
+      },
+      {
+       "step": 1,
+       "decision_mode": "ACT",
+       "mode_confidence": 0.7206312716220767,
+       "confidence": 0.34830550581050645,
+       "goal_probability": 0.45700529598665085,
+       "condition_probabilities": [
+        0.40805420215598665
+       ],
+       "replan_probability": 0.4746548393811127,
+       "effect_probability": 0.4682828764999592,
+       "action": null,
+       "visual_wait_state": null,
+       "related_change": null,
+       "decision_ms": 955.4773790296167,
+       "reason": "action confidence below threshold"
+      }
+     ]
+    },
+    "t2_enable": {
+     "wall_seconds": 11.08,
+     "exit_code": 2,
+     "status": "LOW_CONFIDENCE",
+     "reason": "action confidence below threshold",
+     "rounds": 1,
+     "steps": 0,
+     "rows": [
+      {
+       "step": 0,
+       "decision_mode": "ACT",
+       "mode_confidence": 0.7750434855823272,
+       "confidence": 0.4030019605384226,
+       "goal_probability": 0.39776037798688685,
+       "condition_probabilities": [
+        0.2513754301523389
+       ],
+       "replan_probability": 0.3931018758464562,
+       "effect_probability": 0.24448698671159672,
+       "action": null,
+       "visual_wait_state": null,
+       "related_change": null,
+       "decision_ms": 898.7876849714667,
+       "reason": "action confidence below threshold"
+      }
+     ]
+    },
+    "t3_steps": {
+     "wall_seconds": 11.28,
+     "exit_code": 2,
+     "status": "LOW_CONFIDENCE",
+     "reason": "action confidence below threshold",
+     "rounds": 1,
+     "steps": 0,
+     "rows": [
+      {
+       "step": 0,
+       "decision_mode": "ACT",
+       "mode_confidence": 0.8067558530708038,
+       "confidence": 0.4456310731980151,
+       "goal_probability": 0.3972773134127586,
+       "condition_probabilities": [
+        0.37030414528199296
+       ],
+       "replan_probability": 0.21349913543311036,
+       "effect_probability": 0.3888390147316607,
+       "action": null,
+       "visual_wait_state": null,
+       "related_change": null,
+       "decision_ms": 850.5848720669746,
+       "reason": "action confidence below threshold"
+      }
+     ]
+    }
+   }
+  },
+  "iapp/OpenThai-SystemOne-Vision": {
+   "completed": "0/3",
+   "tasks": {
+    "t1_beta": {
+     "wall_seconds": 21.95,
+     "exit_code": 2,
+     "status": "NO_PROGRESS",
+     "reason": "no related visible effect before screen deadline; input not repeated",
+     "rounds": 2,
+     "steps": 2,
+     "rows": [
+      {
+       "step": 1,
+       "decision_mode": "ACT",
+       "mode_confidence": 0.9761017496761323,
+       "confidence": 0.9802091611643902,
+       "goal_probability": 0.41486458162618933,
+       "condition_probabilities": [
+        0.41944420297781676
+       ],
+       "replan_probability": 0.42216685001027104,
+       "effect_probability": 0.4051357395323242,
+       "action": {
+        "id": "a0",
+        "operation": "click",
+        "target": "obj_6a81d3268563"
+       },
+       "visual_wait_state": "STABLE",
+       "related_change": true,
+       "decision_ms": 1382.5854728929698,
+       "reason": null
+      },
+      {
+       "step": 2,
+       "decision_mode": "ACT",
+       "mode_confidence": 0.9697272459156748,
+       "confidence": 0.9453957925085861,
+       "goal_probability": 0.2354561802652616,
+       "condition_probabilities": [
+        0.9260087554508102
+       ],
+       "replan_probability": 0.29465728182716483,
+       "effect_probability": 0.18525086324017084,
+       "action": {
+        "id": "a0",
+        "operation": "click",
+        "target": "obj_4eeed7a25b0f"
+       },
+       "visual_wait_state": "NO_CHANGE",
+       "related_change": false,
+       "decision_ms": 1308.3653070498258,
+       "reason": "no related visible effect before screen deadline; input not repeated"
+      }
+     ]
+    },
+    "t2_enable": {
+     "wall_seconds": 28.73,
+     "exit_code": 2,
+     "status": "NO_PROGRESS",
+     "reason": "unchanged or repeated visual state",
+     "rounds": 5,
+     "steps": 5,
+     "rows": [
+      {
+       "step": 1,
+       "decision_mode": "ACT",
+       "mode_confidence": 0.9777931800263497,
+       "confidence": 0.9791923002776174,
+       "goal_probability": 0.4548713403829557,
+       "condition_probabilities": [
+        0.4931735824105127
+       ],
+       "replan_probability": 0.48744835162500766,
+       "effect_probability": 0.42590096337981115,
+       "action": {
+        "id": "a0",
+        "operation": "click",
+        "target": "obj_fc6d9d8c68c9"
+       },
+       "visual_wait_state": "STABLE",
+       "related_change": true,
+       "decision_ms": 1184.4332439359277,
+       "reason": null
+      },
+      {
+       "step": 2,
+       "decision_mode": "ACT",
+       "mode_confidence": 0.9538595334355666,
+       "confidence": 0.9745906851621827,
+       "goal_probability": 0.3880731083581866,
+       "condition_probabilities": [
+        0.9652472342823661
+       ],
+       "replan_probability": 0.3775498595683414,
+       "effect_probability": 0.27360159027836756,
+       "action": {
+        "id": "a0",
+        "operation": "click",
+        "target": "obj_cb08c3974565"
+       },
+       "visual_wait_state": "STABLE",
+       "related_change": true,
+       "decision_ms": 1290.8183420076966,
+       "reason": null
+      },
+      {
+       "step": 3,
+       "decision_mode": "ACT",
+       "mode_confidence": 0.9716976772608327,
+       "confidence": 0.9771262423332312,
+       "goal_probability": 0.381488958188525,
+       "condition_probabilities": [
+        0.503997869997915
+       ],
+       "replan_probability": 0.3835199727684174,
+       "effect_probability": 0.27134066271323426,
+       "action": {
+        "id": "a0",
+        "operation": "click",
+        "target": "obj_3eebb5dfb93c"
+       },
+       "visual_wait_state": "STABLE",
+       "related_change": true,
+       "decision_ms": 1319.927094038576,
+       "reason": null
+      },
+      {
+       "step": 4,
+       "decision_mode": "ACT",
+       "mode_confidence": 0.9627365265648367,
+       "confidence": 0.9687450840420843,
+       "goal_probability": 0.32337778026319064,
+       "condition_probabilities": [
+        0.9408806009922861
+       ],
+       "replan_probability": 0.36184995287456034,
+       "effect_probability": 0.24179204739025426,
+       "action": {
+        "id": "a0",
+        "operation": "click",
+        "target": "obj_cb08c3974565"
+       },
+       "visual_wait_state": "STABLE",
+       "related_change": true,
+       "decision_ms": 1299.4112209416926,
+       "reason": null
+      },
+      {
+       "step": 5,
+       "decision_mode": "ACT",
+       "mode_confidence": 0.9697583052379132,
+       "confidence": 0.9767984498590483,
+       "goal_probability": 0.4081274980583332,
+       "condition_probabilities": [
+        0.4705745049192078
+       ],
+       "replan_probability": 0.36240520106285073,
+       "effect_probability": 0.2995746037967246,
+       "action": {
+        "id": "a0",
+        "operation": "click",
+        "target": "obj_3eebb5dfb93c"
+       },
+       "visual_wait_state": "STABLE",
+       "related_change": true,
+       "decision_ms": 1270.8196970634162,
+       "reason": "unchanged or repeated visual state"
+      }
+     ]
+    },
+    "t3_steps": {
+     "wall_seconds": 12.69,
+     "exit_code": 2,
+     "status": "LOW_CONFIDENCE",
+     "reason": "action confidence below threshold",
+     "rounds": 1,
+     "steps": 0,
+     "rows": [
+      {
+       "step": 0,
+       "decision_mode": "ACT",
+       "mode_confidence": 0.9721264431381315,
+       "confidence": 0.5170000096488323,
+       "goal_probability": 0.34275666620313766,
+       "condition_probabilities": [
+        0.3812191249541826
+       ],
+       "replan_probability": 0.3835136219523281,
+       "effect_probability": 0.2667533557568028,
+       "action": null,
+       "visual_wait_state": null,
+       "related_change": null,
+       "decision_ms": 1212.4707689508796,
+       "reason": "action confidence below threshold"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "not_tested": [
+  "StartLux-Decision-v1.1-4B-Instant: needs patched llama.cpp (bidirectional prompts) + startlux-decide server",
+  "pplx-decider-flash-v1.3: needs fork pplx-decider-v4-macaq (protocol v4)",
+  "SenseNova-Decision-4B: separate C++ CLI (no HTTP /v1/systemone)",
+  "T-Decision-1-4B: tested llama.cpp 4c92c5b + python adapter, not stock",
+  "OpenJev 27B: 19.4 GB Q4 > 10 GB GPU",
+  "NVIDIA-Nemotron-3.5-Decision-8B: text-only input"
+ ],
+ "conclusion": [
+  "Both candidates returned COMPLETED on 0/3. CLEF-Flash returned 2/3 on CPU and 1/3 on GPU (task-completion-gpu.json).",
+  "d1-omni-600M: t1 clicked Beta (screen changed) then action confidence 0.35 < 0.55 -> LOW_CONFIDENCE; t2/t3 LOW_CONFIDENCE at step 0.",
+  "OpenThai v1.5: t1 clicked Beta then clicked again with no effect -> NO_PROGRESS; t2 toggled repeatedly -> NO_PROGRESS (unchanged or repeated visual state); t3 LOW_CONFIDENCE at step 0.",
+  "Same failure pattern as H2O: the completion noul stays below the 0.9 gate while the condition noul is high (OpenThai t1 0.24/0.93, t2 0.94 condition) so the model acts again and ends NO_PROGRESS/LOW_CONFIDENCE.",
+  "Candidate time is not comparable with the CLEF baseline: candidates ran on GPU, CLEF baseline on CPU (GPU was occupied during that run). Completion counts use 3 tasks only."
+ ],
+ "raw_data_note": "Raw rows and final screens were deleted; whether the goal state was reached on screen was not recorded."
+}

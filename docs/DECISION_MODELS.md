@@ -215,3 +215,26 @@ Data: `validation/2026-12-26/task-completion-comparison.json`.
   completion/replan calibration of this serving path is not measured by that benchmark.
   H2O via one-way llama.cpp is not promoted; CLEF-Flash stays the default and
   `decision_endpoint` remains opt-in.
+
+### Other non-CLEF candidates on the representative tasks, 2026-12-26
+
+Stock llama.cpp b13721 `decision model type` strings list only `clef`, `h2o-lightning`,
+`laya`, `nvidia-nemotron-decision`, `openjev`, `pplx-decider`, `lfm2/lfm3-d1-omni`.
+Within that set, on the same Xvfb :99 fixture and three tasks (rules in
+`validation/2026-12-26/task-completion-comparison.json`), GPU for the candidates,
+CLEF-Flash baseline from the earlier CPU run (2/3 COMPLETED):
+
+- `LiquidAI/d1-omni-600M` Q8_0 (`-b 16384 -ub 16384`): 0/3 — t1 clicked Beta then
+  action confidence 0.35 < 0.55 (LOW_CONFIDENCE); t2/t3 LOW_CONFIDENCE at step 0.
+- `iapp/OpenThai-SystemOne-Vision` v1.5 Q8_0: 0/3 — t1 clicked Beta then a no-effect
+  second click → NO_PROGRESS; t2 repeated toggles → NO_PROGRESS (unchanged or repeated
+  visual state); t3 LOW_CONFIDENCE at step 0.
+- Failure pattern matches H2O: completion noul stays under 0.9 while a condition noul
+  reads high (OpenThai t1: complete 0.24, condition 0.93; t2 condition 0.94-0.97).
+- Not tested because they need a non-stock runtime: StartLux-Decision-v1.1-4B-Instant
+  (bidirectional patch), pplx-decider-flash-v1.3 (protocol v4 fork), SenseNova-Decision-4B
+  (own C++ CLI), T-Decision-1-4B (4c92c5b + adapter), OpenJev 27B Q4 19.4 GB > 10 GB GPU,
+  NVIDIA-Nemotron-3.5-Decision-8B (text only).
+- Data: `validation/2026-12-26/other-candidate-task-completion.json`. Candidate times are
+  GPU and not comparable with the CLEF CPU baseline; sample is 3 tasks.
+

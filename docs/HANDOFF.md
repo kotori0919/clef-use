@@ -1079,3 +1079,10 @@ physical desktop readiness. All 24 original actor draft contents remain intact.
   completion evidence, t3 NO_PROGRESS; 505-861 s). H2O on GPU stopped at step 0 with
   replan 0.83-0.90 under four wording variants (reverted). The 63/63 corpus score has no noul
   labels. Evidence: `validation/2026-12-26/task-completion-comparison.json`.
+
+- 2026-12-26 additional non-CLEF candidates on the same three tasks (GPU, fixture waited
+  4 s to settle): d1-omni-600M Q8 0/3 (LOW_CONFIDENCE 0.35-0.45), OpenThai-SystemOne-Vision
+  v1.5 Q8 0/3 (two NO_PROGRESS, one LOW_CONFIDENCE); CLEF-Flash 2/3 remains best. Not
+  tested: StartLux, pplx flash v1.3, SenseNova, T-Decision (need patched/non-stock servers),
+  OpenJev 27B (19.4 GB), Nemotron 8B (text only). Evidence:
+  `validation/2026-12-26/other-candidate-task-completion.json`.
